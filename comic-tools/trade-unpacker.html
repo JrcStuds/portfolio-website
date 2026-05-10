@@ -4,10 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trade Unpacker</title>
+    <link rel="stylesheet" href="css/trade-unpacker.css">
 </head>
 <body>
-    <input type="file" id="upload" accept=".zip">
-    <button onclick="processZip()">Process and Download</button>
+    <div>
+        <input type="file" id="upload" accept=".zip, .cbz" multiple>
+        <button onclick="processTrade()">Process</button>
+    </div>
+
+    <div id="trade-files-list"></div>
+
+    <div>
+        <label for="name">Name of Trade: </label>
+        <input type="text" id="name" name="name" placeholder="Name of Trade">
+    </div>
+
+    <div>
+        <label for="default-name">Default Name: </label>
+        <input type="text" id="default-name" name="default-name" placeholder="Default Name">
+        <label for="default-name">#21</label>
+    </div>
+
+    <div>
+        <label for="default-pagecount">Default Pagecount: </label>
+        <input type="number" id="default-pagecount" name="default-pagecount" placeholder="Default Pagecount" onchange="pagecountChange(this.value)">
+    </div>
+
+    <div>
+        <label for="intro-pages">Number of Intro Pages: </label>
+        <input type="number" id="intro-pages" name="intro-pages" placeholder="Number of Intro Pages">
+    </div>
+
+    <div>
+        <div>Issues</div>
+        <div class="header-row" style="display: flex; flex-direction: row;">
+            <div>Issue Name</div>
+            <div>Pagecount</div>
+            <div>Buffer Page</div>
+        </div>
+        <div id="issue-list">
+            <div class="issue-row">
+                <input type="text" placeholder="Name">
+                <input type="number" placeholder="Number">
+                <input type="checkbox">
+            </div>
+        </div>
+        <div>
+            <button onclick="addIssue()">+</button>
+            <button onclick="removeIssue()">-</button>
+        </div>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="js/trade-unpacker.js"></script>
